@@ -1,27 +1,29 @@
-# Arduino UNO LED 與小車項目
+# Arduino UNO 循跡小車與機械臂
 
-## 項目概述
+這是 Arduino UNO 電子實習作品。小車沿線行駛，兩個避障感測器同時輸出低電位時會停車，校準舵機，依序完成三次抓取與放置，然後停在原地。主程式在 [src/final.cpp](src/final.cpp)，包含完整的動作順序和各次抓放的角度。
 
-本項目為基於 **Arduino UNO** 的電子實習課程，專注於 LED 控制與小車應用。使用 **CLion** 搭配 **PlatformIO** 進行程式設計，實現 LED 燈光效果及簡單小車的移動控制（如前進、後退、避障）。旨在培養電路搭建、感測器應用及嵌入式開發能力。
+## 接線對照
 
-### 功能
-- **LED 控制**：點亮
-- **小車控制**：馬達驅動、方向控制、超音波避障
-- 最終目標：製作自動避障小車，搭配 LED 狀態指示
+| 元件 | 程式使用的 UNO 腳位 |
+| --- | --- |
+| 左、右循跡感測器 | A2、A3 |
+| 左、右避障感測器 | A1、A0 |
+| 左馬達前進、後退控制 | A5、D8 |
+| 右馬達前進、後退控制 | A4、D12 |
+| 底座、後臂、前臂、夾爪舵機 | D11、D5、D3、D6 |
 
-## 環境設置
+抓取與放置的角度集中在 `src/final.cpp` 開頭的 `*Pick1` 至 `*Pick3`、`*Place1` 至 `*Place3` 常數。更換機械臂後，先確認各關節的實際行程，再執行整套動作。
 
-### 硬體需求
-- Arduino UNO CH340 開發板
+## 編譯與燒錄
 
-### 軟體需求
-- **CLion**（JetBrains 最新版）
-- **PlatformIO** 插件（CLion 內安裝）
-- Arduino UNO 驅動程式（CH340）
+在裝有 PlatformIO Core 的環境中，從專案根目錄執行下列指令。也可以用 CLion 的 PlatformIO 整合開啟同一目錄。[platformio.ini](platformio.ini) 已設定 Arduino UNO、Arduino framework 與 Servo 程式庫。
 
-### 安装步骤
-1. 安裝 CLion，於插件市場安裝 PlatformIO。
-2. 創建 PlatformIO 項目，選擇 Arduino UNO 板。
-3. 配置 `platformio.ini`（`framework = arduino` 及程式庫）。
-4. 連接 Arduino UNO，確認通訊埠。
-5. 測試：運行 `Blink` 範例，驗證 LED 閃爍。
+```sh
+pio run -e uno
+```
+
+接上開發板後，執行 `pio run -e uno -t upload` 燒錄。使用 CH340 的相容板時，先確認系統能辨識序列埠。
+
+## 早期實驗
+
+[Archived](Archived) 收錄 LED、馬達轉向、循跡與抓取的早期版本，可和目前的整合程式對照閱讀。
